@@ -1,5 +1,6 @@
 "use server";
 
+import { isAuthRetryableFetchError, type AuthError } from "@supabase/supabase-js";
 import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { CMS_TAG, parseUrlList, realPhotosKey } from "@/lib/cms";
@@ -9,19 +10,64 @@ import { createServerSupabase, requireAdmin } from "@/lib/supabase-server";
 
 export type ActionResult = { ok: true; message: string } | { ok: false; error: string };
 
+/**
+ * Turns a Supabase Auth sign-in error into a message that says what actually failed, instead of
+ * reporting every failure as wrong credentials. The full error is logged on the server.
+ */
+function signInErrorMessage(error: AuthError): string {
+  if (isAuthRetryableFetchError(error) || error.status === 0 || (error.status ?? 0) >= 500) {
+    return "No se pudo conectar con el servidor de autenticación. Revisa que el proyecto de Supabase esté activo (no pausado) e inténtalo de nuevo";
+  }
+  switch (error.code) {
+    case "invalid_credentials":
+      return "Correo o contraseña incorrectos";
+    case "email_not_confirmed":
+      return "El correo de esta cuenta aún no está confirmado. Confírmalo en Supabase (Authentication > Users)";
+    case "over_request_rate_limit":
+      return "Demasiados intentos de inicio de sesión. Espera unos minutos e inténtalo de nuevo";
+    case "user_banned":
+      return "Esta cuenta está bloqueada en Supabase";
+    case "email_provider_disabled":
+      return "El inicio de sesión con correo está desactivado en Supabase (Authentication > Providers)";
+  }
+  if (error.status === 429) return "Demasiados intentos de inicio de sesión. Espera unos minutos e inténtalo de nuevo";
+  if (error.status === 401 || error.status === 403) {
+    return "La clave de Supabase del sitio no es válida. Revisa NEXT_PUBLIC_SUPABASE_ANON_KEY";
+  }
+  return `No se pudo iniciar sesión (${error.code ?? error.status ?? "error desconocido"})`;
+}
+
 export async function signIn(_: ActionResult | null, data: FormData): Promise<ActionResult> {
   const email = String(data.get("email") ?? "").trim().toLowerCase();
   const password = String(data.get("password") ?? "");
   if (!email || !password) return { ok: false, error: "Ingresa tu correo y contraseña" };
 
-  const supabase = await createServerSupabase();
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) return { ok: false, error: "Correo o contraseña incorrectos" };
+  let supabase: Awaited<ReturnType<typeof createServerSupabase>>;
+  try {
+    supabase = await createServerSupabase();
+  } catch (err) {
+    console.error("[admin] signIn: Supabase no configurado", err);
+    return { ok: false, error: "El panel no está configurado: faltan NEXT_PUBLIC_SUPABASE_URL o NEXT_PUBLIC_SUPABASE_ANON_KEY" };
+  }
 
-  const { data: isAdmin } = await supabase.rpc("is_admin");
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) {
+    console.error("[admin] signIn: error de Supabase Auth", { code: error.code, status: error.status, message: error.message });
+    return { ok: false, error: signInErrorMessage(error) };
+  }
+
+  const { data: isAdmin, error: rpcError } = await supabase.rpc("is_admin");
+  if (rpcError) {
+    console.error("[admin] signIn: error al verificar is_admin()", rpcError);
+    await supabase.auth.signOut();
+    return {
+      ok: false,
+      error: `No se pudo verificar el acceso de administrador (${rpcError.code ?? "error"}). Revisa que supabase/cms.sql esté aplicado en el proyecto`,
+    };
+  }
   if (isAdmin !== true) {
     await supabase.auth.signOut();
-    return { ok: false, error: "Esta cuenta no tiene acceso al panel de administración" };
+    return { ok: false, error: "Esta cuenta no tiene acceso al panel: su correo no está en la tabla admin_users" };
   }
   redirect("/admin");
 }
