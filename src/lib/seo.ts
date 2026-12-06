@@ -43,7 +43,7 @@ export function pageMetadata({
  */
 export function productDescription(product: Product) {
   const tryIt = product.article === "la" ? "Pruébala" : "Pruébalo";
-  return `${product.seo.lead} ${formatPrice(salePrice(product))} IVA incl., garantía 1 año. ${tryIt} en nuestro showroom.`;
+  return `${product.seo.lead} ${formatPrice(salePrice(product))} + IVA, garantía 1 año. ${tryIt} en nuestro showroom.`;
 }
 
 export async function productMetadata(slug: string): Promise<Metadata> {
@@ -169,6 +169,8 @@ export function productJsonLd(product: Product) {
         url,
         price: salePrice(product),
         priceCurrency: "CLP",
+        // Los precios se publican más IVA
+        priceSpecification: { "@type": "UnitPriceSpecification", price: salePrice(product), priceCurrency: "CLP", valueAddedTaxIncluded: false },
         availability: product.inStock ? "https://schema.org/InStock" : "https://schema.org/LimitedAvailability",
         itemCondition: "https://schema.org/NewCondition",
         ...(product.offer?.endsAt ? { priceValidUntil: product.offer.endsAt } : {}),

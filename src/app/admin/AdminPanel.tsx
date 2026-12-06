@@ -174,7 +174,9 @@ function Card({ title, children }: { title: string; children: ReactNode }) {
 function TextsForm({ page, texts, defaults, customized }: { page: ContentPage; texts: Texts; defaults: Texts; customized: string[] }) {
   const { pending, result, onSubmit } = useSave(saveTexts);
   return (
-    <form className="space-y-6" onSubmit={onSubmit}>
+    // noValidate: the browser must not block saving over a field the server accepts (for example
+    // a cover image served by the site itself, "/images/..."); saveTexts validates every field
+    <form className="space-y-6" noValidate onSubmit={onSubmit}>
       <div>
         <h1 className="text-headline-md font-headline-md font-extrabold text-on-surface">{page.label}</h1>
         <p className="text-body-sm text-on-surface-variant mt-1">
@@ -315,7 +317,19 @@ function ImageInput({ id, name, value, onChange, folder }: { id: string; name: s
         {value ? <img alt="" className="w-full h-full object-cover" src={value} /> : <span className="text-xs text-outline">Sin imagen</span>}
       </div>
       <div className="flex-1 min-w-0 space-y-2">
-        <input className={input} id={id} name={name} onChange={(e) => onChange(e.target.value)} placeholder="https://..." type="url" value={value} />
+        {/* type="text": the value may be a site path such as /images/hero-sillaup.webp, which type="url" rejects */}
+        <input
+          autoComplete="off"
+          className={input}
+          id={id}
+          inputMode="url"
+          name={name}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder="https://..."
+          spellCheck={false}
+          type="text"
+          value={value}
+        />
         <div className="flex flex-wrap items-center gap-3">
           <UploadButton onFiles={(files) => upload(files, ([url]) => onChange(url))} uploading={uploading} />
           <span className={hint}>JPG, PNG o WebP de hasta 8 MB, o pega la dirección de una imagen</span>
@@ -614,13 +628,15 @@ function ProductFormView({ product }: { product: ProductForm }) {
   const sale = Math.round((priceValue * (100 - discountValue)) / 100 / 10) * 10;
 
   return (
-    <form className="space-y-6" onSubmit={onSubmit}>
+    // noValidate: saveProduct validates every field and reports the problem in the save bar,
+    // instead of the browser silently blocking the submit over a hidden or unrelated field
+    <form className="space-y-6" noValidate onSubmit={onSubmit}>
       <input name="slug" type="hidden" value={product.slug} />
 
       <Card title="Precio y oferta">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
-            <label className={label} htmlFor="price">Precio normal (CLP, IVA incluido)</label>
+            <label className={label} htmlFor="price">Precio normal (CLP, más IVA)</label>
             <input className={input} id="price" inputMode="numeric" name="price" onChange={(e) => setPrice(e.target.value)} required value={price} />
             <p className={hint}>Solo números, por ejemplo 390000</p>
           </div>
@@ -645,10 +661,14 @@ function ProductFormView({ product }: { product: ProductForm }) {
               <>
                 <s className="text-on-surface-variant">{formatPrice(priceValue)}</s>{" "}
                 <strong className="text-on-surface text-base">{formatPrice(sale)}</strong>{" "}
-                <span className="font-extrabold text-error">-{discountValue}%</span>
+                <span className="font-extrabold text-error">-{discountValue}%</span>{" "}
+                <span className="font-bold text-on-surface-variant">+ IVA</span>
               </>
             ) : (
-              <strong className="text-on-surface text-base">{formatPrice(priceValue)}</strong>
+              <>
+                <strong className="text-on-surface text-base">{formatPrice(priceValue)}</strong>{" "}
+                <span className="font-bold text-on-surface-variant">+ IVA</span>
+              </>
             )
           ) : (
             <span className="text-error font-bold">ingresa un precio</span>

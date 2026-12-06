@@ -49,7 +49,7 @@ export const landings = {
     breadcrumb: [productos, { name: "Baño", path: "/productos/bano" }],
     metaTitle: "Elevador de Inodoro y Ayudas para el Baño | SillaUp",
     metaDescription:
-      "Elevador de inodoro eléctrico hecho en Chile para sentarse y levantarse sin esfuerzo. Desde {precio} IVA incl., garantía 1 año y despacho a todo Chile.",
+      "Elevador de inodoro eléctrico hecho en Chile para sentarse y levantarse sin esfuerzo. Desde {precio} + IVA, garantía 1 año y despacho a todo Chile.",
     eyebrow: "Higiene y baño",
     h1: "Ayudas para el baño: elevador de inodoro para adultos mayores",
     intro:
@@ -89,7 +89,7 @@ export const landings = {
     breadcrumb: [productos, { name: "Traslado de pacientes", path: "/productos/traslado-de-pacientes" }],
     metaTitle: "Grúas para Traslado de Pacientes Eléctricas y Manuales | SillaUp",
     metaDescription:
-      "Grúas de traslado de pacientes hechas en Chile, eléctricas y manuales, para mover a la persona sin esfuerzo del cuidador. Desde {precio} IVA incl., garantía 1 año.",
+      "Grúas de traslado de pacientes hechas en Chile, eléctricas y manuales, para mover a la persona sin esfuerzo del cuidador. Desde {precio} + IVA, garantía 1 año.",
     eyebrow: "Traslado de pacientes",
     h1: "Grúas para traslado de pacientes: eléctrica y manual",
     intro:
@@ -129,7 +129,7 @@ export const landings = {
     breadcrumb: [productos, { name: "Bipedestación", path: "/productos/bipedestacion" }],
     metaTitle: "Elevador para Ponerse de Pie desde Sillas y Sofás | SillaUp",
     metaDescription:
-      "Elevador multiuso eléctrico hecho en Chile para ponerse de pie sin esfuerzo desde sillas, sofás o la cama. Desde {precio} IVA incl., garantía 1 año.",
+      "Elevador multiuso eléctrico hecho en Chile para ponerse de pie sin esfuerzo desde sillas, sofás o la cama. Desde {precio} + IVA, garantía 1 año.",
     eyebrow: "Bipedestación y elevación",
     h1: "Elevador para ponerse de pie desde sillas, sofás y la cama",
     intro:
@@ -162,7 +162,7 @@ export const landings = {
     breadcrumb: [productos, { name: "Cuidado en cama", path: "/productos/cuidado-en-cama" }],
     metaTitle: "Elevador de Cama Eléctrico con Respaldo Ajustable | SillaUp",
     metaDescription:
-      "Elevador de cama eléctrico hecho en Chile: convierte tu cama en ajustable con control remoto, sin cambiarla. Desde {precio} IVA incl., garantía 1 año.",
+      "Elevador de cama eléctrico hecho en Chile: convierte tu cama en ajustable con control remoto, sin cambiarla. Desde {precio} + IVA, garantía 1 año.",
     eyebrow: "Cuidado en cama",
     h1: "Cuidado en cama: elevador de respaldo eléctrico",
     intro:
@@ -195,7 +195,7 @@ export const landings = {
     breadcrumb: [{ name: "Para cuidadores", path: "/para-cuidadores" }],
     metaTitle: "Equipos de Movilidad para Cuidadores de Adultos Mayores | SillaUp",
     metaDescription:
-      "Elevadores y grúas hechos en Chile para cuidar a un familiar sin lesionarte la espalda. Desde {precio} IVA incl., garantía 1 año. Asesoría gratis por WhatsApp.",
+      "Elevadores y grúas hechos en Chile para cuidar a un familiar sin lesionarte la espalda. Desde {precio} + IVA, garantía 1 año. Asesoría gratis por WhatsApp.",
     eyebrow: "Para cuidadores",
     h1: "Equipos para cuidar a tu familiar sin dañar tu espalda",
     intro:
@@ -227,7 +227,7 @@ export const landings = {
     breadcrumb: [{ name: "Para kinesiólogos y centros", path: "/para-kinesiologos-y-centros" }],
     metaTitle: "Equipos de Movilidad para Kinesiólogos y Centros de Rehabilitación | SillaUp",
     metaDescription:
-      "Grúas y elevadores hechos en Chile para kinesiólogos, terapeutas y centros de rehabilitación. Desde {precio} IVA incl., garantía 1 año y repuestos locales.",
+      "Grúas y elevadores hechos en Chile para kinesiólogos, terapeutas y centros de rehabilitación. Desde {precio} + IVA, garantía 1 año y repuestos locales.",
     eyebrow: "Profesionales de la salud",
     h1: "Equipos de movilidad para kinesiólogos y centros de rehabilitación",
     intro:
@@ -260,7 +260,7 @@ export const landings = {
     breadcrumb: [{ name: "Residencias de adulto mayor", path: "/residencias-adulto-mayor" }],
     metaTitle: "Grúas y Elevadores para Residencias de Adulto Mayor (ELEAM) | SillaUp",
     metaDescription:
-      "Grúas de traslado y elevadores hechos en Chile para residencias de adulto mayor y ELEAM. Desde {precio} IVA incl., garantía 1 año. Cotiza por WhatsApp.",
+      "Grúas de traslado y elevadores hechos en Chile para residencias de adulto mayor y ELEAM. Desde {precio} + IVA, garantía 1 año. Cotiza por WhatsApp.",
     eyebrow: "Residencias y ELEAM",
     h1: "Grúas y elevadores para residencias de adulto mayor",
     intro:
@@ -287,7 +287,7 @@ export const landings = {
     breadcrumb: [{ name: "Guías", path: "/guias" }],
     metaTitle: "Guías para Cuidadores y Movilidad Reducida | SillaUp",
     metaDescription:
-      "Guías prácticas de SillaUp para elegir elevadores y grúas de traslado y cuidar mejor a un adulto mayor en casa. Equipos desde {precio}, garantía 1 año.",
+      "Guías prácticas de SillaUp para elegir elevadores y grúas de traslado y cuidar mejor a un adulto mayor en casa. Equipos desde {precio} + IVA, garantía 1 año.",
     eyebrow: "Guías",
     h1: "Guías para cuidadores y personas con movilidad reducida",
     intro:

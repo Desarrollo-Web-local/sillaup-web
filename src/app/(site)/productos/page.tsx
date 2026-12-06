@@ -6,7 +6,7 @@ import { breadcrumbJsonLd, catalogJsonLd, pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Productos de movilidad asistida",
   description:
-    "Catálogo de ayudas técnicas fabricadas en Chile: elevador de inodoro, elevador de cama, elevador multiuso, grúa eléctrica y grúa manual para traslado de pacientes. Precios con IVA y despacho a todo Chile.",
+    "Catálogo de ayudas técnicas fabricadas en Chile: elevador de inodoro, elevador de cama, elevador multiuso, grúa eléctrica y grúa manual para traslado de pacientes. Precios más IVA y despacho a todo Chile.",
   path: "/productos",
 });
 

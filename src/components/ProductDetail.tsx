@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { coverImage, formatPrice, isPending, productHref, salePrice } from "@/lib/products";
-import { CardPrice, OfferBadge } from "@/components/Price";
+import { CardPrice, OfferBadge, priceText } from "@/components/Price";
 import { useProduct, useProducts } from "@/components/SiteData";
 import { site } from "@/lib/site";
 import ImageLightbox from "@/components/ImageLightbox";
@@ -185,17 +185,17 @@ export default function ProductDetail({ slug }: { slug: string }) {
                   <span className="text-display-lg-mobile md:text-display-lg font-display-lg text-on-surface tracking-tight leading-none">
                     {formatPrice(salePrice(product))}
                   </span>
-                  <span className="text-body-sm text-on-surface-variant ml-1 font-semibold">CLP</span>
+                  <span className="text-body-sm text-on-surface-variant ml-1 font-semibold whitespace-nowrap">CLP + IVA</span>
                 </div>
-                <div className="bg-surface-container-lowest border border-outline-variant text-on-surface px-3 py-1 rounded-full text-xs font-bold shadow-xs">
-                  IVA incluido
+                <div className="shrink-0 bg-surface-container-lowest border border-outline-variant text-on-surface px-3 py-1 rounded-full text-xs font-bold shadow-xs">
+                  IVA no incluido
                 </div>
               </div>
               {/* Opciones de compra */}
               <div className="flex flex-col gap-3 mb-6">
                 <a
                   className="w-full bg-brand-whatsapp hover:bg-brand-whatsapp-hover text-white py-3.5 px-6 rounded-full font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all duration-200 shadow-md hover:shadow-lg active:scale-[0.99] text-center"
-                  href={whatsapp(`Hola SillaUp, quiero comprar ${article} ${name} (${formatPrice(salePrice(product))})`)}
+                  href={whatsapp(`Hola SillaUp, quiero comprar ${article} ${name} (${priceText(salePrice(product))})`)}
                   rel="noopener noreferrer"
                   target="_blank"
                 >

@@ -18,7 +18,7 @@ export type Product = {
   inStock: boolean;
   tagline: string;
   summary: string;
-  /** Precio normal en pesos chilenos (CLP), IVA incluido */
+  /** Precio normal en pesos chilenos (CLP), sin IVA: el sitio lo muestra como «$X + IVA» */
   price: number;
   /** Oferta vigente, definida desde el panel de administración */
   offer?: Offer;

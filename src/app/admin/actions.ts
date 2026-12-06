@@ -4,7 +4,7 @@ import { isAuthRetryableFetchError, type AuthError } from "@supabase/supabase-js
 import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { CMS_TAG, parseUrlList, realPhotosKey } from "@/lib/cms";
-import { contentDefaults, isContentKey } from "@/lib/content";
+import { contentDefaults, imageContentKeys, isContentKey } from "@/lib/content";
 import { products } from "@/lib/products";
 import { createServerSupabase, requireAdmin } from "@/lib/supabase-server";
 
@@ -95,6 +95,9 @@ export async function saveTexts(data: FormData): Promise<ActionResult> {
       const invalid = parseUrlList(value).find((url) => url.length > 1000 || !isHttpUrl(url));
       if (invalid) return { ok: false, error: `Dirección de video inválida: ${invalid}` };
     }
+    if (imageContentKeys.has(key) && value && (value.length > 1000 || !isImageUrl(value))) {
+      return { ok: false, error: `Dirección de imagen inválida: ${value}. Debe comenzar con https:// o /` };
+    }
     if (!value || value === contentDefaults[key]) resets.push(key);
     else upserts.push({ key, value, updated_at: now });
   }
@@ -117,6 +120,8 @@ const text = (data: FormData, key: string, max: number) => {
 };
 
 const isHttpUrl = (value: string) => /^https?:\/\/\S+$/i.test(value);
+/** An uploaded or external image (https://...) or a file served by the site itself (/images/...). */
+const isImageUrl = (value: string) => isHttpUrl(value) || /^\/(?!\/)\S+$/.test(value);
 
 export async function saveProduct(data: FormData): Promise<ActionResult> {
   const { supabase } = await requireAdmin();
@@ -128,8 +133,8 @@ export async function saveProduct(data: FormData): Promise<ActionResult> {
   const changed = <T,>(value: T, original: T) => (value === original ? null : value);
 
   const priceRaw = String(data.get("price") ?? "").replace(/[^\d]/g, "");
-  const price = priceRaw ? Number(priceRaw) : null;
-  if (price !== null && (!Number.isSafeInteger(price) || price <= 0)) return { ok: false, error: "El precio debe ser un número mayor a 0" };
+  const price = Number(priceRaw);
+  if (!priceRaw || !Number.isSafeInteger(price) || price <= 0) return { ok: false, error: "Ingresa el precio: un número mayor a 0, por ejemplo 390000" };
 
   const discountRaw = String(data.get("discount_percent") ?? "").trim();
   const discount = discountRaw ? Number(discountRaw) : 0;
@@ -152,7 +157,7 @@ export async function saveProduct(data: FormData): Promise<ActionResult> {
     ),
   ];
   for (const url of gallery) {
-    if (url.length > 1000 || !isHttpUrl(url)) return { ok: false, error: `Dirección de imagen inválida: ${url}` };
+    if (url.length > 1000 || !isImageUrl(url)) return { ok: false, error: `Dirección de imagen inválida: ${url}` };
   }
   if (gallery.length > 12) return { ok: false, error: "Cada producto admite hasta 12 fotos" };
 
@@ -161,7 +166,7 @@ export async function saveProduct(data: FormData): Promise<ActionResult> {
   // Real photos of the product in use, shown under the technical specifications
   const realPhotos = [...new Set(parseUrlList(String(data.get("real_photos") ?? "")))];
   for (const url of realPhotos) {
-    if (url.length > 1000 || !isHttpUrl(url)) return { ok: false, error: `Dirección de foto real inválida: ${url}` };
+    if (url.length > 1000 || !isImageUrl(url)) return { ok: false, error: `Dirección de foto real inválida: ${url}` };
   }
   if (realPhotos.length > 24) return { ok: false, error: "Cada producto admite hasta 24 fotos reales" };
 

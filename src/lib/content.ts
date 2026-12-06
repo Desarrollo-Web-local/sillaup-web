@@ -831,3 +831,8 @@ export const contentPages: ContentPage[] = [
 ];
 
 export const isContentKey = (key: string): key is ContentKey => Object.hasOwn(contentDefaults, key);
+
+/** Keys edited as an image (their value is an image address). */
+export const imageContentKeys: ReadonlySet<string> = new Set(
+  contentPages.flatMap((page) => page.sections.flatMap((section) => section.fields.filter((field) => field.kind === "image").map((field) => field.key))),
+);

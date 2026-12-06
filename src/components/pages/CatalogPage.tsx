@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import InstitutionsCta from "@/components/InstitutionsCta";
-import { CardPrice, OfferBadge } from "@/components/Price";
+import { CardPrice, OfferBadge, priceText } from "@/components/Price";
 import { useProducts, useText } from "@/components/SiteData";
-import { coverImage, formatPrice, productHref, salePrice } from "@/lib/products";
+import { coverImage, productHref, salePrice } from "@/lib/products";
 import { sentence } from "@/lib/text";
 
 export default function CatalogPage() {
@@ -155,7 +155,7 @@ export default function CatalogPage() {
                   credit_card
                 </span>
                 <span>
-                  Comprar Ahora ({formatPrice(salePrice(product))})
+                  Comprar Ahora ({priceText(salePrice(product))})
                 </span>
               </a>
               )}
