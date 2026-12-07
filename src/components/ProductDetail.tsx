@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { coverImage, formatPrice, isPending, productHref, salePrice } from "@/lib/products";
+import { coverImage, formatPrice, isPending, paymentUrl, productHref, salePrice } from "@/lib/products";
 import { CardPrice, OfferBadge, priceText } from "@/components/Price";
 import { useProduct, useProducts } from "@/components/SiteData";
 import { site } from "@/lib/site";
@@ -38,6 +38,8 @@ function Stars({ size }: { size: "sm" | "lg" }) {
 export default function ProductDetail({ slug }: { slug: string }) {
   const product = useProduct(slug);
   const { article, name, titleName } = product;
+  // Payment link from /admin (Mercado Pago); undefined when empty, so the purchase goes through WhatsApp
+  const payUrl = paymentUrl(product);
   const others = useProducts().filter((p) => p.slug !== slug);
 
   const [active, setActive] = useState(0);
@@ -193,17 +195,32 @@ export default function ProductDetail({ slug }: { slug: string }) {
               </div>
               {/* Opciones de compra */}
               <div className="flex flex-col gap-3 mb-6">
-                <a
-                  className="w-full bg-brand-whatsapp hover:bg-brand-whatsapp-hover text-white py-3.5 px-6 rounded-full font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all duration-200 shadow-md hover:shadow-lg active:scale-[0.99] text-center"
-                  href={whatsapp(`Hola SillaUp, quiero comprar ${article} ${name} (${priceText(salePrice(product))})`)}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  <span aria-hidden="true" className="material-symbols-outlined text-[22px]" style={filled}>
-                    chat
-                  </span>
-                  <span>Comprar por WhatsApp</span>
-                </a>
+                {/* With a payment link set in /admin the main button pays online; without one, the purchase goes through WhatsApp */}
+                {payUrl ? (
+                  <a
+                    className="w-full bg-primary-container hover:bg-primary text-white py-3.5 px-6 rounded-full font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all duration-200 shadow-md hover:shadow-lg active:scale-[0.99] text-center"
+                    href={payUrl}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <span aria-hidden="true" className="material-symbols-outlined text-[22px]" style={filled}>
+                      shopping_cart
+                    </span>
+                    <span>Comprar</span>
+                  </a>
+                ) : (
+                  <a
+                    className="w-full bg-brand-whatsapp hover:bg-brand-whatsapp-hover text-white py-3.5 px-6 rounded-full font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all duration-200 shadow-md hover:shadow-lg active:scale-[0.99] text-center"
+                    href={whatsapp(`Hola SillaUp, quiero comprar ${article} ${name} (${priceText(salePrice(product))})`)}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <span aria-hidden="true" className="material-symbols-outlined text-[22px]" style={filled}>
+                      chat
+                    </span>
+                    <span>Comprar por WhatsApp</span>
+                  </a>
+                )}
                 <a
                   className="w-full border-2 border-primary-container text-primary-container hover:bg-primary-container/5 py-3 px-6 rounded-full font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.99] text-center"
                   href={whatsapp(`Hola SillaUp, quiero agendar una prueba ${article === "la" ? "de la" : "del"} ${name} en el showroom de Merced 562`)}
@@ -217,13 +234,7 @@ export default function ProductDetail({ slug }: { slug: string }) {
                   <span aria-hidden="true" className="material-symbols-outlined text-[16px] text-tertiary" style={filled}>
                     lock
                   </span>
-                  <span>Coordinamos contigo el pago y el despacho a todo Chile</span>
-                  {/* Online payment stays available when the product has a Mercado Pago link */}
-                  {product.mercadoPagoUrl && (
-                    <a className="font-bold text-primary hover:underline" href={product.mercadoPagoUrl} rel="noopener noreferrer" target="_blank">
-                      o paga en línea con Mercado Pago
-                    </a>
-                  )}
+                  <span>{payUrl ? "Pago seguro en línea y despacho a todo Chile" : "Coordinamos contigo el pago y el despacho a todo Chile"}</span>
                 </div>
               </div>
             </div>

@@ -1134,3 +1134,12 @@ export function salePrice(product: Product): number {
   if (!product.offer) return product.price;
   return Math.round((product.price * (100 - product.offer.discountPercent)) / 100 / 10) * 10;
 }
+
+/**
+ * The product's online payment link (Mercado Pago, set in /admin), or undefined when there is
+ * none: an empty, blank or non-https value means the purchase goes through WhatsApp.
+ */
+export function paymentUrl(product: Product): string | undefined {
+  const url = product.mercadoPagoUrl?.trim();
+  return url && /^https?:\/\/\S+$/i.test(url) ? url : undefined;
+}

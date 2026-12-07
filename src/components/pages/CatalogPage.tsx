@@ -4,7 +4,7 @@ import Link from "next/link";
 import InstitutionsCta from "@/components/InstitutionsCta";
 import { CardPrice, OfferBadge, priceText } from "@/components/Price";
 import { useProducts, useText } from "@/components/SiteData";
-import { coverImage, productHref, salePrice } from "@/lib/products";
+import { coverImage, paymentUrl, productHref, salePrice } from "@/lib/products";
 import { sentence } from "@/lib/text";
 
 export default function CatalogPage() {
@@ -149,8 +149,8 @@ export default function CatalogPage() {
                   arrow_forward
                 </span>
               </Link>
-              {product.mercadoPagoUrl && (
-              <a className="relative z-10 w-full text-center border-2 border-brand-blue text-brand-blue bg-white font-label-md py-2 rounded-full hover:bg-brand-blue/5 transition-colors duration-150 font-bold active:scale-95 flex items-center justify-center gap-2" href={product.mercadoPagoUrl} rel="noopener noreferrer" target="_blank">
+              {paymentUrl(product) && (
+              <a className="relative z-10 w-full text-center border-2 border-brand-blue text-brand-blue bg-white font-label-md py-2 rounded-full hover:bg-brand-blue/5 transition-colors duration-150 font-bold active:scale-95 flex items-center justify-center gap-2" href={paymentUrl(product)} rel="noopener noreferrer" target="_blank">
                 <span aria-hidden="true" className="material-symbols-outlined text-sm">
                   credit_card
                 </span>

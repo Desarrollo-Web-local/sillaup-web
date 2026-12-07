@@ -685,7 +685,7 @@ function ProductFormView({ product }: { product: ProductForm }) {
           <label className={label} htmlFor="mercado_pago_url">Link de pago de Mercado Pago</label>
           <input className={input} defaultValue={product.mercado_pago_url} id="mercado_pago_url" name="mercado_pago_url" placeholder="https://mpago.la/..." type="url" />
           <p className={hint}>
-            Vacío: la compra se coordina por WhatsApp. El monto del link se define en Mercado Pago: si cambias el precio o aplicas un descuento, crea un link nuevo con el monto final
+            Con link, el botón principal de la ficha dice «Comprar» y abre este pago. Vacío: el botón es «Comprar por WhatsApp». El monto del link se define en Mercado Pago: si cambias el precio o aplicas un descuento, crea un link nuevo con el monto final
           </p>
         </div>
       </Card>
